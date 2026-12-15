@@ -1,0 +1,274 @@
+cat > docs/assets/style.css << 'EOF'
+/*
+ * Nepal Agricultural Drought Analysis: project page styles
+ * Author: Charan Bhattarai, 2026
+ * License: MIT
+ */
+
+:root {
+  --bg: #f7f9f4;
+  --surface: #ffffff;
+  --text: #1f2a1f;
+  --muted: #5c6b5c;
+  --border: #dfe6d8;
+  --accent: #2e7d32;
+  --accent-contrast: #ffffff;
+  --code-bg: #eef2ea;
+
+  /* Drought class colours (match the GEE palette) */
+  --extreme: #8b0000;
+  --severe: #ff0000;
+  --moderate: #ffa500;
+  --mild: #ffff00;
+  --none: #9acd32;
+  --excellent: #006400;
+
+  --radius: 10px;
+  --max-width: 920px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121712;
+    --surface: #1b231b;
+    --text: #e8efe5;
+    --muted: #a3b2a0;
+    --border: #2d392d;
+    --accent: #66bb6a;
+    --accent-contrast: #0e140e;
+    --code-bg: #232d23;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header */
+.site-header {
+  background: linear-gradient(135deg, var(--excellent), var(--accent));
+  color: #fff;
+  padding: 3.5rem 0 3rem;
+}
+
+.site-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.site-header p {
+  margin: 0;
+  max-width: 640px;
+  opacity: 0.92;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--excellent);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid #fff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+.btn.secondary {
+  background: transparent;
+  color: #fff;
+}
+
+/* Sections */
+main {
+  padding: 2.5rem 0 3rem;
+}
+
+section {
+  margin-bottom: 2.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+
+p,
+li {
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+}
+
+.card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--code-bg);
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Drought legend */
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.8rem;
+}
+
+.swatch {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.swatch.extreme { background: var(--extreme); }
+.swatch.severe { background: var(--severe); }
+.swatch.moderate { background: var(--moderate); }
+.swatch.mild { background: var(--mild); }
+.swatch.none { background: var(--none); }
+
+/* Code */
+code {
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Print */
+@media print {
+  .site-header {
+    background: none;
+    color: #000;
+  }
+  .btn-row {
+    display: none;
+  }
+}
+EOF
