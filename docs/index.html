@@ -1,0 +1,120 @@
+cat > docs/index.html << 'EOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agricultural Drought Analysis for Nepal</title>
+  <meta name="description" content="Agricultural drought monitoring for Nepal using Landsat-8 and MODIS in Google Earth Engine (VCI, TCI, VHI).">
+  <meta name="author" content="Charan Bhattarai">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Agricultural Drought Analysis for Nepal</h1>
+      <p>A pure remote-sensing workflow in Google Earth Engine using VCI, TCI and VHI. No in-situ rainfall data required.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://github.com/chara1243/nepal-agricultural-drought-gee">View on GitHub</a>
+        <a class="btn secondary" href="https://code.earthengine.google.com/">Open GEE Code Editor</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>Overview</h2>
+      <p>
+        This project adapts the methodology of
+        <em>"Remote sensing-based agricultural drought mapping in Northern Jordan using Landsat and MODIS data"</em>
+        to Nepal, using freely available satellite data on Google Earth Engine.
+      </p>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Landsat-8 processing</h3>
+          <p>Collection 2 Level-2 scale factors, NDVI and land surface temperature.</p>
+        </div>
+        <div class="card">
+          <h3>MODIS LST</h3>
+          <p>MOD11A2 daytime land surface temperature rescaled to Celsius.</p>
+        </div>
+        <div class="card">
+          <h3>Drought indices</h3>
+          <p>NDVI, VCI, TCI and VHI for monsoon and annual analysis.</p>
+        </div>
+        <div class="card">
+          <h3>Area statistics</h3>
+          <p>Annual 2015–2021 means and drought area by class.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Indices</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Index</th><th>Formula</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NDVI</td><td><code>(NIR − Red) / (NIR + Red)</code></td></tr>
+            <tr><td>VCI</td><td><code>(NDVI − NDVI_min) / (NDVI_max − NDVI_min) × 100</code></td></tr>
+            <tr><td>TCI</td><td><code>(LST_max − LST) / (LST_max − LST_min) × 100</code></td></tr>
+            <tr><td>VHI</td><td><code>0.5 × VCI + 0.5 × TCI</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Drought classification</h2>
+      <ul class="legend">
+        <li><span class="swatch extreme"></span> Extreme drought (0–10)</li>
+        <li><span class="swatch severe"></span> Severe drought (10–20)</li>
+        <li><span class="swatch moderate"></span> Moderate drought (20–30)</li>
+        <li><span class="swatch mild"></span> Mild drought (30–50)</li>
+        <li><span class="swatch none"></span> No drought (50–100)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Data sources</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dataset</th><th>Collection ID</th><th>Resolution</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Landsat-8 C2 L2</td><td><code>LANDSAT/LC08/C02/T1_L2</code></td><td>30 m, 16-day</td></tr>
+            <tr><td>MODIS LST</td><td><code>MODIS/061/MOD11A2</code></td><td>1 km, 8-day</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick start</h2>
+      <pre><code>var nepal = ee.FeatureCollection("projects/chara1243/assets/Nepal");
+var START_DATE = '2015-01-01';
+var END_DATE = '2021-12-31';
+var ANALYSIS_YEAR = 2020;</code></pre>
+      <p class="muted">Copy <code>scripts/nepal_drought_analysis.js</code> into the GEE Code Editor and click Run.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 Charan Bhattarai. Released under the MIT License.
+    </div>
+  </footer>
+
+</body>
+</html>
+EOF
