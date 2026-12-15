@@ -1,0 +1,34 @@
+cat > .gitignore << 'EOF'
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Exported rasters and data (large files)
+*.tif
+*.tiff
+*.zip
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.csv
+*.geojson
+
+# Logs and temp files
+*.log
+*.tmp
+.env
+
+# Python (if you add helper scripts later)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+EOF
