@@ -5,7 +5,7 @@
  * Pure Remote Sensing - NO in-situ rainfall data required
  * Implements: VCI, TCI, VHI indices for drought monitoring
  *
- * Author: Adapted for Nepal
+
  * Data: Landsat-8, MODIS (freely available on GEE)
  */
 
@@ -14,7 +14,7 @@
 // ============================================
 
 // Nepal boundary shapefile from GEE Assets
-var nepal = ee.FeatureCollection("projects/mygeepr/assets/Nepal");
+var nepal = ee.FeatureCollection;
 
 // Study period
 var START_DATE = '2015-01-01';
